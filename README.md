@@ -1,19 +1,71 @@
-# RoadLawQA - Vietnamese Law QA System
+# RoadLawQA - Agentic Legal QA System
 
 ## 🎬 Demo
 
 ![Demo](https://raw.githubusercontent.com/bavuong2005/legal-qa-system/refs/heads/main/demo.gif)
 
-A question-answering system for Vietnamese road traffic law using RAG (Retrieval-Augmented Generation).
+A state-of-the-art question-answering assistant for Vietnamese road traffic law, upgraded from a linear RAG pipeline to an **Autonomous Agentic RAG Architecture** using **LangGraph**, **Gemini 2.5 Flash**, **Weaviate**, and **LangSmith**.
+
+---
+
+## 🤖 Major Upgrade: Autonomous Agentic RAG Architecture
+
+The system has been upgraded from a static RAG pipeline to a dynamic **LangGraph StateGraph Agent** featuring autonomous tool use, self-reflection, and self-correction:
+
+```text
+                  ┌─────────────────┐
+                  │  User Question  │
+                  └────────┬────────┘
+                           │
+                           v
+                  ┌─────────────────┐
+                  │  Chatbot Node   │◄─────────────────────────────┐
+                  │  (Planner/LLM)  │                              │
+                  └────────┬────────┘                              │
+                           │                                       │
+            ┌──────────────┴──────────────┐                        │
+            ▼                             ▼                        │
+ ┌─────────────────────┐       ┌──────────────────────┐            │
+ │  clarification_tool │       │  retrieve_law_tool   │            │
+ │ (Ask missing info)  │       │ (Hybrid Retrieval)   │            │
+ └──────────┬──────────┘       └──────────┬───────────┘            │
+            │                             │                        │
+            ▼                             v                        │
+  (Return to User)             ┌──────────────────────┐            │
+                               │ grade_documents_node │            │
+                               │(Selective Reflection)│            │
+                               └──────────┬───────────┘            │
+                                          │                        │
+                           ┌──────────────┴──────────────┐         │
+                           │ Relevant                    │ No      │
+                           ▼                             ▼         │
+                 ┌───────────────────┐        ┌────────────────────┴┐
+                 │ Generate Final    │        │ rewrite_query_node  │
+                 │ Legal Answer      │        │  (Self-Correction)  │
+                 └───────────────────┘        └─────────────────────┘
+```
+
+### Key Agent Capabilities:
+1. **Tool Invocation (`retrieve_law_tool` & `clarification_tool`):** Automatically senses missing context (e.g., vehicle type) and asks the user for clarification before executing heavy retrievals.
+2. **Selective Reflection (`grade_documents_node`):** An internal LLM Judge evaluates retrieved chunks for strict relevance before generating an answer.
+3. **Self-Correction & Query Rewriting (`rewrite_query_node`):** Automatically translates Vietnamese slang (*hugo, ninja lead, trẻ trâu*), fixes typos (*vượt dèn đỏ*), and reformulates failed search queries to retry retrieval.
+4. **Multi-turn Memory:** Retains context across conversational turns (e.g., remembers vehicle type in turn 1 when answering turn 2).
+5. **Observability & Tracing (LangSmith):** Full execution tree logging for latency, token usage, and prompt inspection.
+6. **Capability & Quantitative Benchmarks:**
+   - **50-Question Quantitative Evaluation:** Improved overall score from **0.82 to 0.84** (Reasoning score **0.73 ➡️ 0.76**).
+   - **20-Question Capability Benchmark:** **100% Success Rate (20/20 PASSED)** across Rewrite, Clarification, Memory, Reasoning, and Refusal skills.
+
+---
 
 ## 📋 Overview
 
 This system combines:
+- **Agent Orchestration**: LangGraph StateGraph, LangSmith Tracing
 - **BM25 + pyvi**: Keyword search with Vietnamese tokenization
-- **Dense Retrieval**: Semantic search with Alibaba-NLP/gte-multilingual-base
+- **Dense Retrieval**: Semantic search with `Alibaba-NLP/gte-multilingual-base`
 - **Hybrid Search**: Dynamic alpha tuning based on query pattern
-- **Reranking**: BAAI/bge-reranker-v2-m3 cross-encoder
-- **Generation**: Gemini 2.5 Flash for Vietnamese answers
+- **Reranking**: `BAAI/bge-reranker-v2-m3` cross-encoder
+- **Generation**: Gemini 2.5 Flash for Vietnamese legal answers
 
 ## 🏗️ Architecture
 
@@ -270,7 +322,11 @@ legal-qa-system/
 │   │   └── legal.png
 │   └── bm25_index.pkl         # BM25 index cache
 │
-├── backend/                   # RAG Pipeline
+├── backend/                   # Agent & RAG Pipeline
+│   ├── agent.py               # LangGraph StateGraph Agent (Reflection/Rewrite/Memory)
+│   ├── tools.py               # Custom tools (retrieve_law_tool, clarification_tool)
+│   ├── run_benchmark.py       # Auto-benchmark script (50 questions) with API rotation
+│   ├── evaluate_langsmith.py  # Capability benchmark & LangSmith tracing (20 questions)
 │   ├── clean_and_split.py     # Data processing & chunking
 │   ├── build_index.py         # Weaviate indexing
 │   ├── retriever_custom.py    # Hybrid retrieval + reranking

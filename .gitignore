@@ -40,3 +40,8 @@ Thumbs.db
 *.index
 *.pkl
 index/
+
+# Internal plans
+Goi-y.md
+Ke-hoach.md
+ke-hoach-benchmark.md

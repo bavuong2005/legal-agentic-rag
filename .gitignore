@@ -41,7 +41,8 @@ Thumbs.db
 *.pkl
 index/
 
-# Internal plans
-Goi-y.md
-Ke-hoach.md
-ke-hoach-benchmark.md
+# Artifacts & docs
+docs/
+artifacts/
+.pytest_cache/
+.ruff_cache/

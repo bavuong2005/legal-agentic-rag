@@ -1,0 +1,625 @@
+{
+  "started_at": "2026-11-29T15:38:44.830444+00:00",
+  "requested_model": "gemini-3.5-flash-lite",
+  "corpus_version": "ed88917bdaeed96f75b2cfe75e3fb18181124e788f8e316b0d25b04adf9fa9c4",
+  "source_hash": "8a01c6d5c8b058c2529b51618e85c6ce8afb3a473caf2afd0bdee885b9528291",
+  "generation_budget": 7,
+  "cases": [
+    {
+      "id": "clarification",
+      "question": "Vượt đèn đỏ phạt bao nhiêu?",
+      "expected_status": "clarify",
+      "status_matches": true,
+      "result": {
+        "request_id": "c837b1e1-cc74-451f-9c43-f2505781801d",
+        "status": "clarify",
+        "text": "Bạn có thể nêu rõ phương tiện, hành vi và tình huống cần tra cứu?",
+        "corpus_version": "ed88917bdaeed96f75b2cfe75e3fb18181124e788f8e316b0d25b04adf9fa9c4",
+        "claims": [],
+        "evidence": [],
+        "metrics": {
+          "total_ms": 2332.1489000009024,
+          "usage": [
+            {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 50,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 190,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 190
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 240,
+              "traffic_type": null
+            }
+          ]
+        },
+        "error_code": null
+      },
+      "calls": [
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "generate",
+          "schema": "Route",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 50,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 190,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 190
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 240,
+            "traffic_type": null
+          },
+          "elapsed_ms": 1129.0977999997267
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "question": "Nếu vượt đèn đỏ thì bị phạt thế nào?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "result": {
+        "request_id": "1d4f2bff-109d-4003-8c69-8853c895c5ef",
+        "status": "answered",
+        "text": "Đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và xe gắn máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ), mức phạt tiền là từ 4.000.000 đồng đến 6.000.000 đồng.",
+        "corpus_version": "ed88917bdaeed96f75b2cfe75e3fb18181124e788f8e316b0d25b04adf9fa9c4",
+        "claims": [
+          {
+            "text": "Đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và xe gắn máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ), mức phạt tiền là từ 4.000.000 đồng đến 6.000.000 đồng.",
+            "supports": [
+              {
+                "chunk_id": "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+                "quote": "[CLAUSE] Khoản 7. Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n[POINT] Điểm c) Không chấp hành hiệu lệnh của đèn tín hiệu giao thông;"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+            "provision_id": "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+            "corpus_version": "ed88917bdaeed96f75b2cfe75e3fb18181124e788f8e316b0d25b04adf9fa9c4",
+            "citation": "điểm c khoản 7 Điều 7 Nghị định số 168/2024/NĐ-CP",
+            "official_url": "https://vanban.chinhphu.vn/?classid=1&docid=212167&pageid=27160&typegroupid=4",
+            "quote": "[CHAPTER] Chương II. HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM GIẤY PHÉP LÁI XE VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ VI PHẠM HÀNH CHÍNH VỀ TRẬT TỰ, AN TOÀN GIAO THÔNG TRONG LĨNH VỰC GIAO THÔNG ĐƯỜNG BỘ\n[ARTICLE] Điều 7. Xử phạt, trừ điểm giấy phép lái của người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy vi phạm quy tắc giao thông đường bộ\n[CLAUSE] Khoản 7. Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n[POINT] Điểm c) Không chấp hành hiệu lệnh của đèn tín hiệu giao thông;",
+            "score": 21.720119816342244,
+            "stage_ranks": {
+              "final": 5
+            }
+          }
+        ],
+        "metrics": {
+          "retrieval_passes": [
+            {
+              "lexical": [
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D9_K2_đ",
+                "luatso-36-2024-QH15_D11_K1",
+                "nghidinhso-168-2024-NĐ-CP_D11_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D6_K9_b",
+                "luatso-36-2024-QH15_D11_K4_c",
+                "luatso-36-2024-QH15_D11_K4_b",
+                "luatso-36-2024-QH15_D73_K2",
+                "luatso-36-2024-QH15_D11_K4_a",
+                "luatso-35-2024-QH15_D54_K3_d",
+                "luatso-36-2024-QH15_D27_K4",
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_b",
+                "luatso-36-2024-QH15_D11_K2_b",
+                "luatso-36-2024-QH15_D9_K4",
+                "luatso-36-2024-QH15_D11_K13",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_c",
+                "luatso-36-2024-QH15_D11_K12",
+                "nghidinhso-168-2024-NĐ-CP_D11_K2_a"
+              ],
+              "dense": [],
+              "candidates": [
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D9_K2_đ",
+                "luatso-36-2024-QH15_D11_K1",
+                "nghidinhso-168-2024-NĐ-CP_D11_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D6_K9_b",
+                "luatso-36-2024-QH15_D11_K4_c",
+                "luatso-36-2024-QH15_D11_K4_b",
+                "luatso-36-2024-QH15_D73_K2",
+                "luatso-36-2024-QH15_D11_K4_a",
+                "luatso-35-2024-QH15_D54_K3_d",
+                "luatso-36-2024-QH15_D27_K4",
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_b",
+                "luatso-36-2024-QH15_D11_K2_b",
+                "luatso-36-2024-QH15_D9_K4",
+                "luatso-36-2024-QH15_D11_K13",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_c",
+                "luatso-36-2024-QH15_D11_K12",
+                "nghidinhso-168-2024-NĐ-CP_D11_K2_a"
+              ],
+              "reranked": [
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D9_K2_đ",
+                "luatso-36-2024-QH15_D11_K1",
+                "nghidinhso-168-2024-NĐ-CP_D11_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D6_K9_b",
+                "luatso-36-2024-QH15_D11_K4_c",
+                "luatso-36-2024-QH15_D11_K4_b",
+                "luatso-36-2024-QH15_D73_K2",
+                "luatso-36-2024-QH15_D11_K4_a",
+                "luatso-35-2024-QH15_D54_K3_d",
+                "luatso-36-2024-QH15_D27_K4",
+                "nghidinhso-168-2024-NĐ-CP_D8_K7_b",
+                "luatso-36-2024-QH15_D11_K2_b",
+                "luatso-36-2024-QH15_D9_K4",
+                "luatso-36-2024-QH15_D11_K13",
+                "nghidinhso-168-2024-NĐ-CP_D10_K1_c",
+                "luatso-36-2024-QH15_D11_K12",
+                "nghidinhso-168-2024-NĐ-CP_D11_K2_a"
+              ]
+            },
+            {
+              "lexical": [
+                "nghidinhso-168-2024-NĐ-CP_D7_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K4_c",
+                "nghidinhso-168-2024-NĐ-CP_D18_K1",
+                "nghidinhso-168-2024-NĐ-CP_D7_K3_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K9_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K5_a",
+                "luatso-36-2024-QH15_D33_K5",
+                "nghidinhso-168-2024-NĐ-CP_D7_K6_a",
+                "nghidinhso-168-2024-NĐ-CP_D7_K8_b",
+                "luatso-36-2024-QH15_D47_K1_c",
+                "luatso-36-2024-QH15_D14_K4",
+                "luatso-36-2024-QH15_D47_K1_e",
+                "nghidinhso-168-2024-NĐ-CP_D5_K6",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K8_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_c",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_d",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K12_a",
+                "luatso-36-2024-QH15_D34_K1_g"
+              ],
+              "dense": [],
+              "candidates": [
+                "nghidinhso-168-2024-NĐ-CP_D7_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K4_c",
+                "nghidinhso-168-2024-NĐ-CP_D18_K1",
+                "nghidinhso-168-2024-NĐ-CP_D7_K3_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K9_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K5_a",
+                "luatso-36-2024-QH15_D33_K5",
+                "nghidinhso-168-2024-NĐ-CP_D7_K6_a",
+                "nghidinhso-168-2024-NĐ-CP_D7_K8_b",
+                "luatso-36-2024-QH15_D47_K1_c",
+                "luatso-36-2024-QH15_D14_K4",
+                "luatso-36-2024-QH15_D47_K1_e",
+                "nghidinhso-168-2024-NĐ-CP_D5_K6",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K8_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_c",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_d",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K12_a",
+                "luatso-36-2024-QH15_D34_K1_g"
+              ],
+              "reranked": [
+                "nghidinhso-168-2024-NĐ-CP_D7_K1_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K4_c",
+                "nghidinhso-168-2024-NĐ-CP_D18_K1",
+                "nghidinhso-168-2024-NĐ-CP_D7_K3_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K9_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K5_a",
+                "luatso-36-2024-QH15_D33_K5",
+                "nghidinhso-168-2024-NĐ-CP_D7_K6_a",
+                "nghidinhso-168-2024-NĐ-CP_D7_K8_b",
+                "luatso-36-2024-QH15_D47_K1_c",
+                "luatso-36-2024-QH15_D14_K4",
+                "luatso-36-2024-QH15_D47_K1_e",
+                "nghidinhso-168-2024-NĐ-CP_D5_K6",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_d",
+                "nghidinhso-168-2024-NĐ-CP_D14_K8_b",
+                "nghidinhso-168-2024-NĐ-CP_D7_K13_c",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_d",
+                "nghidinhso-168-2024-NĐ-CP_D32_K17_đ",
+                "nghidinhso-168-2024-NĐ-CP_D7_K12_a",
+                "luatso-36-2024-QH15_D34_K1_g"
+              ]
+            }
+          ],
+          "before_packing": [
+            "nghidinhso-168-2024-NĐ-CP_D8_K7_c",
+            "nghidinhso-168-2024-NĐ-CP_D9_K2_đ",
+            "luatso-36-2024-QH15_D11_K1",
+            "nghidinhso-168-2024-NĐ-CP_D11_K1_b",
+            "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+            "nghidinhso-168-2024-NĐ-CP_D7_K1_b",
+            "nghidinhso-168-2024-NĐ-CP_D7_K4_c",
+            "nghidinhso-168-2024-NĐ-CP_D18_K1",
+            "nghidinhso-168-2024-NĐ-CP_D7_K3_đ",
+            "nghidinhso-168-2024-NĐ-CP_D7_K9_d"
+          ],
+          "sent_ids": [
+            "nghidinhso-168-2024-NĐ-CP_D8_K7_c",
+            "nghidinhso-168-2024-NĐ-CP_D9_K2_đ",
+            "luatso-36-2024-QH15_D11_K1",
+            "nghidinhso-168-2024-NĐ-CP_D11_K1_b",
+            "nghidinhso-168-2024-NĐ-CP_D7_K7_c",
+            "nghidinhso-168-2024-NĐ-CP_D7_K1_b",
+            "nghidinhso-168-2024-NĐ-CP_D7_K4_c",
+            "nghidinhso-168-2024-NĐ-CP_D18_K1",
+            "nghidinhso-168-2024-NĐ-CP_D7_K3_đ",
+            "nghidinhso-168-2024-NĐ-CP_D7_K9_d"
+          ],
+          "retrieval_calls": 2,
+          "total_ms": 3685.8914000004006,
+          "usage": [
+            {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 38,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 224,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 224
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 262,
+              "traffic_type": null
+            },
+            {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 43,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 2385,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 2385
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 2428,
+              "traffic_type": null
+            },
+            {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 288,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 3363,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 3363
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 3651,
+              "traffic_type": null
+            }
+          ]
+        },
+        "error_code": null
+      },
+      "calls": [
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "generate",
+          "schema": "Route",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 38,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 224,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 224
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 262,
+            "traffic_type": null
+          },
+          "elapsed_ms": 1090.650000001915
+        },
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "generate",
+          "schema": "Assessment",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 43,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 2385,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 2385
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 2428,
+            "traffic_type": null
+          },
+          "elapsed_ms": 1092.1908999989682
+        },
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "count_tokens",
+          "tokens": 3206,
+          "elapsed_ms": 93.50110000013956
+        },
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "generate",
+          "schema": "Answer",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 288,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 3363,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 3363
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 3651,
+            "traffic_type": null
+          },
+          "elapsed_ms": 1381.549300000188
+        }
+      ]
+    },
+    {
+      "id": "out_of_scope",
+      "question": "Hãy cho tôi công thức nấu phở.",
+      "expected_status": "out_of_scope",
+      "status_matches": true,
+      "result": {
+        "request_id": "a62f0fd0-a49e-47cb-9ef4-b633ee98a683",
+        "status": "out_of_scope",
+        "text": "Câu hỏi nằm ngoài phạm vi của ba văn bản giao thông trong snapshot.",
+        "corpus_version": "ed88917bdaeed96f75b2cfe75e3fb18181124e788f8e316b0d25b04adf9fa9c4",
+        "claims": [],
+        "evidence": [],
+        "metrics": {
+          "total_ms": 759.9528999999166,
+          "usage": [
+            {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 49,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 191,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 191
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 240,
+              "traffic_type": null
+            }
+          ]
+        },
+        "error_code": null
+      },
+      "calls": [
+        {
+          "requested_model": "gemini-3.5-flash-lite",
+          "operation": "generate",
+          "schema": "Route",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 49,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 191,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 191
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 240,
+            "traffic_type": null
+          },
+          "elapsed_ms": 756.4310999987356
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "status": "pending"
+  },
+  "quality_review": "ungraded; status matching is a behavioral check only",
+  "pending_cases": [],
+  "calls": [
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "generate",
+      "schema": "Route",
+      "resolved_model": "gemini-3.5-flash-lite",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 50,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 190,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 190
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 240,
+        "traffic_type": null
+      },
+      "elapsed_ms": 1129.0977999997267
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "generate",
+      "schema": "Route",
+      "resolved_model": "gemini-3.5-flash-lite",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 38,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 224,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 224
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 262,
+        "traffic_type": null
+      },
+      "elapsed_ms": 1090.650000001915
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "generate",
+      "schema": "Assessment",
+      "resolved_model": "gemini-3.5-flash-lite",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 43,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 2385,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 2385
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 2428,
+        "traffic_type": null
+      },
+      "elapsed_ms": 1092.1908999989682
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "count_tokens",
+      "tokens": 3206,
+      "elapsed_ms": 93.50110000013956
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "generate",
+      "schema": "Answer",
+      "resolved_model": "gemini-3.5-flash-lite",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 288,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 3363,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 3363
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 3651,
+        "traffic_type": null
+      },
+      "elapsed_ms": 1381.549300000188
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "operation": "generate",
+      "schema": "Route",
+      "resolved_model": "gemini-3.5-flash-lite",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 49,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 191,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 191
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 240,
+        "traffic_type": null
+      },
+      "elapsed_ms": 756.4310999987356
+    }
+  ],
+  "generation_calls": 5,
+  "finished_at": "2026-11-29T15:38:51.617408+00:00",
+  "elapsed_seconds_note": "Per-call elapsed_ms and per-case total_ms are measured."
+}

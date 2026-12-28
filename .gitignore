@@ -46,3 +46,12 @@ docs/
 artifacts/
 .pytest_cache/
 .ruff_cache/
+
+# Keep only the evaluation snapshots linked from README.md
+/evaluation/reports/**
+!/evaluation/reports/final-audit/
+!/evaluation/reports/final-audit/lexical.json
+!/evaluation/reports/canary-20261129-223706/
+!/evaluation/reports/canary-20261129-223706/results.json
+!/evaluation/reports/canary-20261129-223851/
+!/evaluation/reports/canary-20261129-223851/results.json

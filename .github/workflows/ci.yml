@@ -1,0 +1,30 @@
+name: CPU checks
+on: [push, pull_request]
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv lock --check
+      - run: uv sync --frozen --extra api --extra eval --extra generation --extra agent --group dev
+      - name: Check exported base dependencies
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-header --format requirements-txt > /tmp/roadlaw-requirements.txt
+          sed '/^#/d' requirements.txt | diff -u - /tmp/roadlaw-requirements.txt
+      - run: uv run --no-sync ruff check backend frontend evaluation tests
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync python -m backend.clean_and_split --verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run lint && npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - name: Run offline browser journeys against the built application
+        run: npm --prefix web test

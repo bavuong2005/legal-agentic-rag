@@ -1,0 +1,2 @@
+data/raw/*.txt text eol=lf
+evaluation/data/*.jsonl text eol=lf

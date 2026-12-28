@@ -1,0 +1,26 @@
+{
+  "parser_version": "2",
+  "documents": [
+    {
+      "source_file": "luatso-35-2024-QH15.txt",
+      "sha256": "54e7d4ae04cb58db082d7e56efc699fe23a7d7eeaad0cdb930a7872c49332e2c",
+      "official_url": "https://vanban.chinhphu.vn/?docid=211193&pageid=27160",
+      "effective_from": "2025-01-01",
+      "review_status": "metadata_only; signed text and amendments not fully reviewed"
+    },
+    {
+      "source_file": "luatso-36-2024-QH15.txt",
+      "sha256": "d586e3e92a03e27116fc89e766917c29e3442be350aa55182b6451953a4a3b0e",
+      "official_url": "https://vanban.chinhphu.vn/?classid=1&docid=211194&pageid=27160",
+      "effective_from": "2025-01-01",
+      "review_status": "metadata_only; signed text and amendments not fully reviewed"
+    },
+    {
+      "source_file": "nghidinhso-168-2024-NĐ-CP.txt",
+      "sha256": "b6f300f7ff0d515faf53f080ab261a5edddd175d73397efed4ff899150eb4718",
+      "official_url": "https://vanban.chinhphu.vn/?classid=1&docid=212167&pageid=27160&typegroupid=4",
+      "effective_from": "2025-01-01",
+      "review_status": "metadata_only; signed text and amendments not fully reviewed"
+    }
+  ]
+}
